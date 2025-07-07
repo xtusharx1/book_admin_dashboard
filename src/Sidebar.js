@@ -1,4 +1,4 @@
-import { faBookOpen, faHomeAlt, faMagnifyingGlassChart, faTachographDigital, faUsers, faFaceLaughWink, faNoteSticky, faQuestion, faFileCircleQuestion, faSchoolCircleXmark, faBookBookmark, faFileAlt, faPhoneVolume } from '@fortawesome/free-solid-svg-icons';
+import { faBookOpen, faHomeAlt, faMagnifyingGlassChart, faTachographDigital, faUsers, faFaceLaughWink, faNoteSticky, faQuestion, faFileCircleQuestion, faSchoolCircleXmark, faBookBookmark, faFileAlt, faPhoneVolume, faSchool } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import React from 'react';
 import { Link, useLocation } from 'react-router-dom'; // Import useLocation
@@ -54,7 +54,6 @@ function Sidebar() {
                 </Link>
             </li>
 
-
             {/* <!-- Divider --> */}
             <hr className="sidebar-divider my-0" />
 
@@ -63,29 +62,43 @@ function Sidebar() {
                     <FontAwesomeIcon icon={faHomeAlt} style={{ marginRight: "0.5rem" }} />
                     <span>App Content</span>
                 </Link>
-            </li><hr className="sidebar-divider my-0" />
+            </li>
+
+            <hr className="sidebar-divider my-0" />
+
             <li className={`nav-item ${location.pathname === '/portal/QuestionBank' ? 'active' : ''}`}>
-    <Link className="nav-link" to="/portal/QuestionBank">
-        <FontAwesomeIcon icon={faFileCircleQuestion} style={{ marginRight: "0.5rem" }} />
-        <span>Question Bank</span>
-    </Link>
-</li>
+                <Link className="nav-link" to="/portal/QuestionBank">
+                    <FontAwesomeIcon icon={faFileCircleQuestion} style={{ marginRight: "0.5rem" }} />
+                    <span>Question Bank</span>
+                </Link>
+            </li>
+
             <li className={`nav-item ${location.pathname === '/portal/PracticeTest' ? 'active' : ''}`}>
                 <Link className="nav-link" to="/portal/PracticeTest">
                     <FontAwesomeIcon icon={faBookBookmark} style={{ marginRight: "0.5rem" }} />
                     <span>Practice Test</span>
                 </Link>
             </li>
+
             <li className={`nav-item ${location.pathname === '/portal/Scholarship-details' ? 'active' : ''}`}>
                 <Link className="nav-link" to="/portal/Scholarship-details">
                     <FontAwesomeIcon icon={faFileAlt} style={{ marginRight: "0.5rem" }} />
                     <span>Scholarship Details</span>
                 </Link>
             </li>
-<li className={`nav-item ${location.pathname === '/portal/Scholarship' ? 'active' : ''}`}>
+
+            <li className={`nav-item ${location.pathname === '/portal/Scholarship' ? 'active' : ''}`}>
                 <Link className="nav-link" to="/portal/Scholarship">
                     <FontAwesomeIcon icon={faSchoolCircleXmark} style={{ marginRight: "0.5rem" }} />
                     <span>Scholarship Result</span>
+                </Link>
+            </li>
+
+            {/* Coaching Centers - Single Page */}
+            <li className={`nav-item ${location.pathname === '/portal/coaching-center-admin' ? 'active' : ''}`}>
+                <Link className="nav-link" to="/portal/coaching-center-admin">
+                    <FontAwesomeIcon icon={faSchool} style={{ marginRight: "0.5rem" }} />
+                    <span>Coaching Centers</span>
                 </Link>
             </li>
             
