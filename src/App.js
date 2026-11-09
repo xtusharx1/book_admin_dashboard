@@ -1,3 +1,4 @@
+// App.js - Updated with Single Page Coaching Center route
 import logo from './logo.svg';
 import './App.css';
 import Sidebar from './Sidebar';
@@ -30,7 +31,10 @@ import ScholarshipResults from './Scholarship';
 import ScholarshipDetails from './ScholarshipDetails';
 import AddScholarshipQuestions from './ScholarshipQuestion';
 import ScholarshipQuestions from './ScholarshipQuestionsview';
-import CallbackRequest from './CallbackRequest'; // Import the CallbackRequest component
+import CallbackRequest from './CallbackRequest';
+
+// Import Single Page Coaching Center component
+import CoachingCenterAdmin from './CoachingCenterAdmin';
 
 function App() {
   return (
@@ -50,7 +54,7 @@ function App() {
           <Route path="Book-create" element={<ProtectedRoute element={<Bookcreate />} />} />
           <Route path="Chapter-create/:b_id" element={<ProtectedRoute element={<Chaptercreate />} />} />
           <Route path="Salesscreen" element={<ProtectedRoute element={<Salescreen />} />} />
-          <Route path="callback-request" element={<ProtectedRoute element={<CallbackRequest />} />} /> {/* Add new route for Callback Request */}
+          <Route path="callback-request" element={<ProtectedRoute element={<CallbackRequest />} />} />
           <Route path="Apphome" element={<ProtectedRoute element={<Apphome />} />} />
           <Route path="QuestionsView/:chapterId" element={<ProtectedRoute element={<QuestionsView />} />} />
           <Route path="PracticeTest" element={<ProtectedRoute element={<PracticeTest />} />} />
@@ -62,7 +66,9 @@ function App() {
           <Route path="Scholarship-details" element={<ProtectedRoute element={<ScholarshipDetails />} />} />
           <Route path="addScholarshipQuestions" element={<ProtectedRoute element={<AddScholarshipQuestions />} />} /> 
           <Route path="ScholarshipQuestions" element={<ProtectedRoute element={<ScholarshipQuestions />} />} />
-       
+          
+          {/* Single Page Coaching Center Route */}
+          <Route path="coaching-center-admin" element={<ProtectedRoute element={<CoachingCenterAdmin />} />} />
        </Route>
       </Routes>
     </BrowserRouter>
