@@ -32,7 +32,7 @@ function BookCreate() {
     });
 
     try {
-      const response = await axios.post('http://ec2-13-202-53-68.ap-south-1.compute.amazonaws.com:3000/api/books/addbook', formDataToSend, {
+      const response = await axios.post('https://bookapi.sainikschoolcadet.com/api/books/addbook', formDataToSend, {
         headers: {
           'Content-Type': 'multipart/form-data'
         }

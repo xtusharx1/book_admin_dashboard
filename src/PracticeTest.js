@@ -12,11 +12,11 @@ function PracticeTest() {
   useEffect(() => {
     const fetchTests = async () => {
       try {
-        const testsResponse = await axios.get('http://ec2-13-202-53-68.ap-south-1.compute.amazonaws.com:3000/api/tests/summary');
+        const testsResponse = await axios.get('https://bookapi.sainikschoolcadet.com/api/tests/summary');
         const testsWithDetails = await Promise.all(
           testsResponse.data.map(async (test) => {
             try {
-              const userResponse = await axios.get(`http://ec2-13-202-53-68.ap-south-1.compute.amazonaws.com:3000/api/users/getbyid/${test.u_id}`);
+              const userResponse = await axios.get(`https://bookapi.sainikschoolcadet.com/api/users/getbyid/${test.u_id}`);
               const userName = userResponse.data.f_name || 'Unknown User';
               
               // Convert last_test_date to a valid Date object

@@ -17,7 +17,7 @@ function Bookview() {
 
     const getBook = async () => {
         try {
-            const response = await axios.get(`http://ec2-13-202-53-68.ap-south-1.compute.amazonaws.com:3000/api/books/getbook/${params.id}`);
+            const response = await axios.get(`https://bookapi.sainikschoolcadet.com/api/books/getbook/${params.id}`);
             console.log("Fetched book:", response.data);
             setBook(response.data);
             setLoadingBook(false);
@@ -29,7 +29,7 @@ function Bookview() {
 
     const getChapters = async () => {
         try {
-            const response = await axios.get(`http://ec2-13-202-53-68.ap-south-1.compute.amazonaws.com:3000/api/chapters/findbybook/${params.id}`);
+            const response = await axios.get(`https://bookapi.sainikschoolcadet.com/api/chapters/findbybook/${params.id}`);
             console.log("Fetched chapters:", response.data);
             const sortedChapters = response.data.sort((a, b) => a.c_no - b.c_no);
             setChapters(sortedChapters);

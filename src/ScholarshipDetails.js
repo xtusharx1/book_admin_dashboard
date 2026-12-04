@@ -50,7 +50,7 @@ const ScholarshipDetails = () => {
         setLoadingClass9(true);
       }
 
-      const url = `http://ec2-13-202-53-68.ap-south-1.compute.amazonaws.com:3000/api/scholarship-details/test-details/class/${classId}`;
+      const url = `https://bookapi.sainikschoolcadet.com/api/scholarship-details/test-details/class/${classId}`;
       const response = await axios.get(url);
 
       // Store the data in the appropriate state
@@ -74,7 +74,7 @@ const ScholarshipDetails = () => {
   // Fetch the number of questions for a specific class
   const fetchQuestionsCount = async (classId) => {
     try {
-      const url = `http://ec2-13-202-53-68.ap-south-1.compute.amazonaws.com:3000/api/scholarship-questions/scholarship-questions/class/${classId}`;
+      const url = `https://bookapi.sainikschoolcadet.com/api/scholarship-questions/scholarship-questions/class/${classId}`;
       const response = await axios.get(url);
       
       // Store the number of questions in the appropriate state
@@ -159,7 +159,7 @@ const ScholarshipDetails = () => {
     if (currentTest) {
       try {
         const response = await axios.put(
-          `http://ec2-13-202-53-68.ap-south-1.compute.amazonaws.com:3000/api/scholarship-details/test-details/${currentTest.test_id}`,
+          `https://bookapi.sainikschoolcadet.com/api/scholarship-details/test-details/${currentTest.test_id}`,
           updatedTestDetails
         );
 
@@ -211,7 +211,7 @@ const ScholarshipDetails = () => {
         };
   
         const response = await axios.post(
-          "http://ec2-13-202-53-68.ap-south-1.compute.amazonaws.com:3000/api/scholarship-questions/scholarship-questions",
+          "https://bookapi.sainikschoolcadet.com/api/scholarship-questions/scholarship-questions",
           formattedQuestion
         );
   

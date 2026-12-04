@@ -55,7 +55,7 @@ const [newActivityNotes, setNewActivityNotes] = useState(''); // Define state fo
 
     const getUser = async () => {
         try {
-            const response = await axios.get(`http://ec2-13-202-53-68.ap-south-1.compute.amazonaws.com:3000/api/users/getbyid/${params.id}`);
+            const response = await axios.get(`https://bookapi.sainikschoolcadet.com/api/users/getbyid/${params.id}`);
             setUser(response.data);
         } catch (error) {
             console.error("Error fetching user:", error);
@@ -66,13 +66,13 @@ const [newActivityNotes, setNewActivityNotes] = useState(''); // Define state fo
 
     const getPayments = async () => {
         try {
-            const response = await axios.get(`http://ec2-13-202-53-68.ap-south-1.compute.amazonaws.com:3000/api/payments/user/${params.id}`);
+            const response = await axios.get(`https://bookapi.sainikschoolcadet.com/api/payments/user/${params.id}`);
             const allPayments = response.data;
 
             const orders = [];
             const cartItems = [];
             const bookDetailsPromises = allPayments.map(payment =>
-                axios.get(`http://ec2-13-202-53-68.ap-south-1.compute.amazonaws.com:3000/api/books/getbook/${payment.b_id}`)
+                axios.get(`https://bookapi.sainikschoolcadet.com/api/books/getbook/${payment.b_id}`)
                     .then(bookResponse => ({
                         ...payment,
                         bookName: bookResponse.data.b_name,
@@ -104,11 +104,11 @@ const [newActivityNotes, setNewActivityNotes] = useState(''); // Define state fo
 
     const getAppDownloads = async () => {
         try {
-            const response = await axios.get(`http://ec2-13-202-53-68.ap-south-1.compute.amazonaws.com:3000/api/userapplogin/user/${params.id}`);
+            const response = await axios.get(`https://bookapi.sainikschoolcadet.com/api/userapplogin/user/${params.id}`);
             const appLogins = response.data;
 
             const bookDetailsPromises = appLogins.map(login =>
-                axios.get(`http://ec2-13-202-53-68.ap-south-1.compute.amazonaws.com:3000/api/books/getbook/${login.b_id}`)
+                axios.get(`https://bookapi.sainikschoolcadet.com/api/books/getbook/${login.b_id}`)
                     .then(bookResponse => ({
                         ...login,
                         bookName: bookResponse.data.b_name,
@@ -126,7 +126,7 @@ const [newActivityNotes, setNewActivityNotes] = useState(''); // Define state fo
 
     const getActivities = async () => {
         try {
-            const response = await axios.get(`http://ec2-13-202-53-68.ap-south-1.compute.amazonaws.com:3000/api/activities/user/${params.id}`);
+            const response = await axios.get(`https://bookapi.sainikschoolcadet.com/api/activities/user/${params.id}`);
             setActivities(response.data);
         } catch (error) {
             console.error("Error fetching activities:", error);
@@ -145,7 +145,7 @@ const [newActivityNotes, setNewActivityNotes] = useState(''); // Define state fo
         try {
             const responses = await Promise.all(
                 activities.map(activity => 
-                    activity.activity_id ? axios.get(`http://ec2-13-202-53-68.ap-south-1.compute.amazonaws.com:3000/api/followups/activity/${activity.activity_id}`) 
+                    activity.activity_id ? axios.get(`https://bookapi.sainikschoolcadet.com/api/followups/activity/${activity.activity_id}`) 
                     : Promise.resolve({ data: [] })
                 )
             );
@@ -176,7 +176,7 @@ const [newActivityNotes, setNewActivityNotes] = useState(''); // Define state fo
             notes: newActivityNotes, // Add notes to the new activity
         };
         try {
-            const response = await axios.post(`http://ec2-13-202-53-68.ap-south-1.compute.amazonaws.com:3000/api/activities/add`, newActivity);
+            const response = await axios.post(`https://bookapi.sainikschoolcadet.com/api/activities/add`, newActivity);
             setActivities(prevActivities => [...prevActivities, response.data]);
             setLeadStatus('Call-not-answered'); // Reset form fields
             setLeadLabel('SSQ24');
@@ -204,7 +204,7 @@ const [newActivityNotes, setNewActivityNotes] = useState(''); // Define state fo
         };
     
         try {
-            const response = await axios.put(`http://ec2-13-202-53-68.ap-south-1.compute.amazonaws.com:3000/api/followups/update/${editingFollowUp.followup_id}`, updatedFollowUp);
+            const response = await axios.put(`https://bookapi.sainikschoolcadet.com/api/followups/update/${editingFollowUp.followup_id}`, updatedFollowUp);
             
             // Update the state with the updated follow-up
             setFollowUps(prevFollowUps => ({
@@ -232,7 +232,7 @@ const [newActivityNotes, setNewActivityNotes] = useState(''); // Define state fo
         };
         try {
             // Replace with the correct endpoint
-            const response = await axios.post(`http://ec2-13-202-53-68.ap-south-1.compute.amazonaws.com:3000/api/followups/activity/${selectedActivity}/add`, newFollowUp);
+            const response = await axios.post(`https://bookapi.sainikschoolcadet.com/api/followups/activity/${selectedActivity}/add`, newFollowUp);
             setFollowUps(prevFollowUps => ({
                 ...prevFollowUps,
                 [selectedActivity]: [...(prevFollowUps[selectedActivity] || []), response.data]

@@ -15,7 +15,7 @@ function QuestionsView() {
 
     const fetchQuestions = async () => {
         try {
-            const response = await axios.get(`http://ec2-13-202-53-68.ap-south-1.compute.amazonaws.com:3000/api/questions/chapter/${chapterId}`);
+            const response = await axios.get(`https://bookapi.sainikschoolcadet.com/api/questions/chapter/${chapterId}`);
             setQuestions(response.data);
             setLoading(false);
         } catch (error) {
@@ -26,7 +26,7 @@ function QuestionsView() {
 
     const fetchChapterDetails = async () => {
         try {
-            const response = await axios.get(`http://ec2-13-202-53-68.ap-south-1.compute.amazonaws.com:3000/api/chapters/find/${chapterId}`);
+            const response = await axios.get(`https://bookapi.sainikschoolcadet.com/api/chapters/find/${chapterId}`);
             setChapterName(response.data.title || 'Unknown Chapter');
         } catch (error) {
             console.error('Error fetching chapter details:', error);
@@ -43,7 +43,7 @@ function QuestionsView() {
         if (!window.confirm('Are you sure you want to delete this question?')) return;
 
         try {
-            await axios.delete(`http://ec2-13-202-53-68.ap-south-1.compute.amazonaws.com:3000/api/questions/${q_id}`);
+            await axios.delete(`https://bookapi.sainikschoolcadet.com/api/questions/${q_id}`);
             setQuestions(questions.filter(question => question.q_id !== q_id));
             alert('Question deleted successfully');
         } catch (error) {

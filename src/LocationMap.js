@@ -22,7 +22,7 @@ const LocationMap = () => {
     const fetchLocations = async () => {
       try {
         const response = await axios.get(
-          "http://ec2-13-202-53-68.ap-south-1.compute.amazonaws.com:3000/api/locations/all/"
+          "https://bookapi.sainikschoolcadet.com/api/locations/all/"
         );
         setLocations(response.data);
       } catch (error) {

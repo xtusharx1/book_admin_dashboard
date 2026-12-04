@@ -18,7 +18,7 @@ function ChapterEdit() {
 
     const fetchChapters = async () => {
         try {
-            const response = await axios.get(`http://ec2-13-202-53-68.ap-south-1.compute.amazonaws.com:3000/api/chapters/findbybook/${id}`);
+            const response = await axios.get(`https://bookapi.sainikschoolcadet.com/api/chapters/findbybook/${id}`);
             if (response.data && response.data.length > 0) {
                 const sortedChapters = response.data.sort((a, b) => a.c_no - b.c_no);
                 setChapters(sortedChapters);
@@ -132,7 +132,7 @@ const processCSV = (file, chapterId) => {
         try {
             const csvData = await processCSV(csvFiles[index], chapterId);
             const response = await axios.post(
-                `http://ec2-13-202-53-68.ap-south-1.compute.amazonaws.com:3000/api/questions/add`,
+                `https://bookapi.sainikschoolcadet.com/api/questions/add`,
                 { chapter_id: chapterId, questions: csvData },
                 { headers: { 'Content-Type': 'application/json' } }
             );
@@ -149,7 +149,7 @@ const processCSV = (file, chapterId) => {
     const handleUpdateChapter = async (chapter, index) => {
         setLoading(true);
         try {
-            await axios.put(`http://ec2-13-202-53-68.ap-south-1.compute.amazonaws.com:3000/api/chapters/update/${chapter.id}`, chapter);
+            await axios.put(`https://bookapi.sainikschoolcadet.com/api/chapters/update/${chapter.id}`, chapter);
             console.log('Chapter updated successfully');
             alert('Chapter updated successfully!');
         } catch (error) {
@@ -163,7 +163,7 @@ const processCSV = (file, chapterId) => {
     const handleDeleteChapter = async (chapterId) => {
         setLoading(true);
         try {
-            await axios.delete(`http://ec2-13-202-53-68.ap-south-1.compute.amazonaws.com:3000/api/chapters/delete/${chapterId}`);
+            await axios.delete(`https://bookapi.sainikschoolcadet.com/api/chapters/delete/${chapterId}`);
             console.log('Chapter deleted successfully');
             fetchChapters(); // Refresh the chapters after deletion
             alert('Chapter deleted successfully!');

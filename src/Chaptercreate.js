@@ -23,7 +23,7 @@ function ChapterCreate() {
   // Function to fetch existing chapters and calculate next chapter number
   const fetchChaptersAndSetNextNumber = async () => {
     try {
-      const response = await axios.get(`http://ec2-13-202-53-68.ap-south-1.compute.amazonaws.com:3000/api/chapters/findbybook/${b_id}`);
+      const response = await axios.get(`https://bookapi.sainikschoolcadet.com/api/chapters/findbybook/${b_id}`);
       const chapters = response.data; // Array of existing chapters for the book
       if (chapters.length > 0) {
         const maxChapterNumber = Math.max(...chapters.map(chapter => chapter.c_no));
@@ -112,7 +112,7 @@ function ChapterCreate() {
     try {
       // Create the chapter
       const chapterResponse = await axios.post(
-        `http://ec2-13-202-53-68.ap-south-1.compute.amazonaws.com:3000/api/chapters/addchapter`,
+        `https://bookapi.sainikschoolcadet.com/api/chapters/addchapter`,
         chapterData,
         {
           headers: {
@@ -133,7 +133,7 @@ function ChapterCreate() {
   
           // Send questions to the API
           await axios.post(
-            `http://ec2-13-202-53-68.ap-south-1.compute.amazonaws.com:3000/api/questions/add`,
+            `https://bookapi.sainikschoolcadet.com/api/questions/add`,
             { chapter_id: chapterId, questions },
             {
               headers: {

@@ -3,7 +3,7 @@ import React, { useState, useEffect } from 'react';
 
 const CoachingCenterAdmin = () => {
     // API Base URL
-    const baseUrl = 'http://ec2-13-202-53-68.ap-south-1.compute.amazonaws.com:3000/api';
+    const baseUrl = 'https://bookapi.sainikschoolcadet.com/api';
 
     // Center form state
     const [centerForm, setCenterForm] = useState({

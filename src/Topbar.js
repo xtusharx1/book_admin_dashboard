@@ -32,7 +32,7 @@ const convertToIST = (utcDate) => {
 
     const fetchLatestCartStudent = async () => {
         try {
-            const response = await axios.get('http://ec2-13-202-53-68.ap-south-1.compute.amazonaws.com:3000/api/payments/all'); 
+            const response = await axios.get('https://bookapi.sainikschoolcadet.com/api/payments/all'); 
             const orders = response.data;
 
             const cartItems = orders.filter(order => !order.haspaid && order.iscart);

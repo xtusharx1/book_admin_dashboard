@@ -9,9 +9,9 @@ const Scholarship = () => {
   const [error, setError] = useState("");
 
   const urls = {
-    class6: "http://ec2-13-202-53-68.ap-south-1.compute.amazonaws.com:3000/api/scholarship-results/scholarship-results/class/6",
-    class9: "http://ec2-13-202-53-68.ap-south-1.compute.amazonaws.com:3000/api/scholarship-results/scholarship-results/class/9",
-    getUser: (u_id) => `http://ec2-13-202-53-68.ap-south-1.compute.amazonaws.com:3000/api/users/getbyid/${u_id}`,
+    class6: "https://bookapi.sainikschoolcadet.com/api/scholarship-results/scholarship-results/class/6",
+    class9: "https://bookapi.sainikschoolcadet.com/api/scholarship-results/scholarship-results/class/9",
+    getUser: (u_id) => `https://bookapi.sainikschoolcadet.com/api/users/getbyid/${u_id}`,
     viewProfile: (u_id) => `/portal/user-view/${u_id}`,
   };
 

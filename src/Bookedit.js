@@ -24,7 +24,7 @@ function BookEdit() {
 
     const getBookData = async () => {
         try {
-            const response = await axios.get(`http://ec2-13-202-53-68.ap-south-1.compute.amazonaws.com:3000/api/books/getbook/${id}`);
+            const response = await axios.get(`https://bookapi.sainikschoolcadet.com/api/books/getbook/${id}`);
             if (response.data) {
                 setBookData(response.data);
             } else {
@@ -58,7 +58,7 @@ function BookEdit() {
 
         try {
             setLoading(true);
-            await axios.put(`http://ec2-13-202-53-68.ap-south-1.compute.amazonaws.com:3000/api/books/books/${id}`, formDataToSend, {
+            await axios.put(`https://bookapi.sainikschoolcadet.com/api/books/books/${id}`, formDataToSend, {
                 headers: {
                     'Content-Type': 'multipart/form-data'
                 }

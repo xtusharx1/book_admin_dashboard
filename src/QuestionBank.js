@@ -13,7 +13,7 @@ const QuestionBank = () => {
 
   // Fetch all books on component mount
   useEffect(() => {
-    fetch('http://ec2-13-202-53-68.ap-south-1.compute.amazonaws.com:3000/api/books/all')
+    fetch('https://bookapi.sainikschoolcadet.com/api/books/all')
       .then(response => response.json())
       .then(data => setBooks(data))
       .catch(err => console.error('Error fetching books:', err));
@@ -22,7 +22,7 @@ const QuestionBank = () => {
   // Fetch chapters based on selected book
   const handleBookSelect = (bookId) => {
     setSelectedBook(bookId);
-    fetch(`http://ec2-13-202-53-68.ap-south-1.compute.amazonaws.com:3000/api/chapters/findbybook/${bookId}`)
+    fetch(`https://bookapi.sainikschoolcadet.com/api/chapters/findbybook/${bookId}`)
       .then(response => response.json())
       .then(data => setChapters(data))
       .catch(err => console.error('Error fetching chapters:', err));
@@ -31,7 +31,7 @@ const QuestionBank = () => {
   // Fetch question count based on selected chapter
   const handleChapterSelect = (chapterId) => {
     setSelectedChapter(chapterId);
-    fetch(`http://ec2-13-202-53-68.ap-south-1.compute.amazonaws.com:3000/api/questions/chapter/${chapterId}`)
+    fetch(`https://bookapi.sainikschoolcadet.com/api/questions/chapter/${chapterId}`)
       .then(response => response.json())
       .then(data => setQuestionCount(data.length)) // Get the number of questions
       .catch(err => console.error('Error fetching question count:', err));

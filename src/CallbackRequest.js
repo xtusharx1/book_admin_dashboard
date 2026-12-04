@@ -9,7 +9,7 @@ function CallbackRequest() {
     const [loading, setLoading] = useState(true);
     const [modeFilter, setModeFilter] = useState('all');
 
-    const API_BASE_URL = "http://ec2-13-202-53-68.ap-south-1.compute.amazonaws.com:3000/api";
+    const API_BASE_URL = "https://bookapi.sainikschoolcadet.com/api";
 
     useEffect(() => {
         fetchCallbacks();

@@ -75,7 +75,7 @@ const AddScholarshipQuestions = () => {
 
     try {
       const response = await axios.post(
-        'http://ec2-13-202-53-68.ap-south-1.compute.amazonaws.com:3000/api/scholarship-questions/upload-image',
+        'https://bookapi.sainikschoolcadet.com/api/scholarship-questions/upload-image',
         formData,
         {
           headers: { 'Content-Type': 'multipart/form-data' },
@@ -129,7 +129,7 @@ const AddScholarshipQuestions = () => {
 
     try {
       await axios.post(
-        'http://ec2-13-202-53-68.ap-south-1.compute.amazonaws.com:3000/api/scholarship-questions/scholarship-questions',
+        'https://bookapi.sainikschoolcadet.com/api/scholarship-questions/scholarship-questions',
         newQuestion
       );
       alert('Question added successfully');

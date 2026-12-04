@@ -34,21 +34,21 @@ function Userlist() {
   
     try {
       // Fetch users data
-      const usersResponse = await axios.get("http://ec2-13-202-53-68.ap-south-1.compute.amazonaws.com:3000/api/users/showusers");
+      const usersResponse = await axios.get("https://bookapi.sainikschoolcadet.com/api/users/showusers");
       let users = [];
       if (usersResponse.data && Array.isArray(usersResponse.data)) {
         users = usersResponse.data.sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
       }
   
       // Fetch user login data (which links users to books)
-      const userLoginResponse = await axios.get("http://ec2-13-202-53-68.ap-south-1.compute.amazonaws.com:3000/api/userapplogin/all");
+      const userLoginResponse = await axios.get("https://bookapi.sainikschoolcadet.com/api/userapplogin/all");
       let userLoginData = [];
       if (userLoginResponse.data && Array.isArray(userLoginResponse.data)) {
         userLoginData = userLoginResponse.data;
       }
   
       // Fetch books data
-      const booksResponse = await axios.get("http://ec2-13-202-53-68.ap-south-1.compute.amazonaws.com:3000/api/books/all");
+      const booksResponse = await axios.get("https://bookapi.sainikschoolcadet.com/api/books/all");
       let books = [];
       if (booksResponse.data && Array.isArray(booksResponse.data)) {
         books = booksResponse.data;

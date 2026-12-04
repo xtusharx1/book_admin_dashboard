@@ -17,11 +17,11 @@ function UserTestDetails() {
     const fetchTests = async () => {
       try {
         // Fetch tests for the specific user by u_id
-        const response = await axios.get(`http://ec2-13-202-53-68.ap-south-1.compute.amazonaws.com:3000/api/tests/user/${u_id}`);
+        const response = await axios.get(`https://bookapi.sainikschoolcadet.com/api/tests/user/${u_id}`);
         const testsWithDetails = await Promise.all(
           response.data.map(async (test) => {
             try {
-              const userResponse = await axios.get(`http://ec2-13-202-53-68.ap-south-1.compute.amazonaws.com:3000/api/users/getbyid/${test.u_id}`);
+              const userResponse = await axios.get(`https://bookapi.sainikschoolcadet.com/api/users/getbyid/${test.u_id}`);
               const userName = userResponse.data.f_name;
 
               // Fetch chapter and book data
@@ -29,7 +29,7 @@ function UserTestDetails() {
                 const chapterDetails = await Promise.all(
                   test.chapter_id.map(async (chapterId) => {
                     try {
-                      const chapterResponse = await axios.get(`http://ec2-13-202-53-68.ap-south-1.compute.amazonaws.com:3000/api/chapters/find/${chapterId}`);
+                      const chapterResponse = await axios.get(`https://bookapi.sainikschoolcadet.com/api/chapters/find/${chapterId}`);
                       return chapterResponse.data.title;
                     } catch (err) {
                       console.error(`Error fetching chapter data for chapter ${chapterId}:`, err.message);
@@ -39,8 +39,8 @@ function UserTestDetails() {
                 );
 
                 const firstChapterId = test.chapter_id[0];
-                const firstChapterResponse = await axios.get(`http://ec2-13-202-53-68.ap-south-1.compute.amazonaws.com:3000/api/chapters/find/${firstChapterId}`);
-                const bookResponse = await axios.get(`http://ec2-13-202-53-68.ap-south-1.compute.amazonaws.com:3000/api/books/getbook/${firstChapterResponse.data.b_id}`);
+                const firstChapterResponse = await axios.get(`https://bookapi.sainikschoolcadet.com/api/chapters/find/${firstChapterId}`);
+                const bookResponse = await axios.get(`https://bookapi.sainikschoolcadet.com/api/books/getbook/${firstChapterResponse.data.b_id}`);
                 const bookName = bookResponse.data.b_name;
 
                 return {

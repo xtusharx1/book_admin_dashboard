@@ -16,7 +16,7 @@ function Userlist() {
 
   const getUsers = async () => {
     try {
-      const response = await axios.get("http://ec2-13-202-53-68.ap-south-1.compute.amazonaws.com:3000/api/users/showusers");
+      const response = await axios.get("https://bookapi.sainikschoolcadet.com/api/users/showusers");
       console.log("Fetched users response:", response); // Logging the full response
       if (response.data && Array.isArray(response.data)) {
         setUserList(response.data);
@@ -35,7 +35,7 @@ function Userlist() {
     const confirmDelete = window.confirm("Are you sure you want to delete the data?");
     if (confirmDelete) {
       try {
-        await axios.delete(`http://ec2-13-202-53-68.ap-south-1.compute.amazonaws.com:3000/api/users/${id}`);
+        await axios.delete(`https://bookapi.sainikschoolcadet.com/api/users/${id}`);
         getUsers();
       } catch (error) {
         console.error("Error deleting user:", error);

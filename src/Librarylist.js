@@ -17,7 +17,7 @@ function LibraryList() {
 
   const getBooks = async () => {
     try {
-      const response = await axios.get("http://ec2-13-202-53-68.ap-south-1.compute.amazonaws.com:3000/api/books/all");
+      const response = await axios.get("https://bookapi.sainikschoolcadet.com/api/books/all");
       console.log("Fetched books response:", response); // Logging the full response
       if (response.data && Array.isArray(response.data)) {
         // Sort books by id ascending
@@ -60,7 +60,7 @@ function LibraryList() {
     }
     
     try {
-      await axios.delete(`http://ec2-13-202-53-68.ap-south-1.compute.amazonaws.com:3000/api/books/books/${id}`);
+      await axios.delete(`https://bookapi.sainikschoolcadet.com/api/books/books/${id}`);
       setBookList(bookList.filter(book => book.b_id !== id));
       setFilteredBookList(filteredBookList.filter(book => book.b_id !== id));
       console.log(`Deleted book with id ${id}`);

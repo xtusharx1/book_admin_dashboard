@@ -35,13 +35,13 @@ function Dashboard() {
   useEffect(() => {
     const fetchData = async () => {
         try {
-            const bookResponse = await axios.get('http://ec2-13-202-53-68.ap-south-1.compute.amazonaws.com:3000/api/books/all');
+            const bookResponse = await axios.get('https://bookapi.sainikschoolcadet.com/api/books/all');
             setBookData(bookResponse.data);
 
-            const studentResponse = await axios.get('http://ec2-13-202-53-68.ap-south-1.compute.amazonaws.com:3000/api/users/showusers');
+            const studentResponse = await axios.get('https://bookapi.sainikschoolcadet.com/api/users/showusers');
             setStudentData(studentResponse.data);
 
-            const orderResponse = await axios.get('http://ec2-13-202-53-68.ap-south-1.compute.amazonaws.com:3000/api/payments/all');
+            const orderResponse = await axios.get('https://bookapi.sainikschoolcadet.com/api/payments/all');
             const orders = orderResponse.data;
 
             if (Array.isArray(orders)) {
@@ -91,16 +91,16 @@ const getLoginDataUrl = (filter) => {
 
   switch (filter) {
       case 'last24':
-          url = 'http://ec2-13-202-53-68.ap-south-1.compute.amazonaws.com:3000/api/userapplogin/last24';
+          url = 'https://bookapi.sainikschoolcadet.com/api/userapplogin/last24';
           console.log('Selected URL for last 24 hours:', url); // Log URL for last 24 hours
           break;
       case 'last7':
-          url = 'http://ec2-13-202-53-68.ap-south-1.compute.amazonaws.com:3000/api/userapplogin/last7';
+          url = 'https://bookapi.sainikschoolcadet.com/api/userapplogin/last7';
           console.log('Selected URL for last 7 days:', url); // Log URL for last 7 days
           break;
       case 'all':
       default:
-          url = 'http://ec2-13-202-53-68.ap-south-1.compute.amazonaws.com:3000/api/userapplogin/all';
+          url = 'https://bookapi.sainikschoolcadet.com/api/userapplogin/all';
           console.log('Selected URL for all data:', url); // Log URL for all data
           break;
   }
@@ -166,7 +166,7 @@ const getLoginDataUrl = (filter) => {
       }
 
       const bookDetailsPromises = bookSalesEntries.map(([bookId]) => {
-        return axios.get(`http://ec2-13-202-53-68.ap-south-1.compute.amazonaws.com:3000/api/books/getbook/${bookId}`)
+        return axios.get(`https://bookapi.sainikschoolcadet.com/api/books/getbook/${bookId}`)
           .then(response => ({ bookId, ...response.data }))
           .catch(error => {
             console.error(`Error fetching details for bookId: ${bookId}`, error);
@@ -222,7 +222,7 @@ const getLoginDataUrl = (filter) => {
 
   const fetchLocations = async () => {
     try {
-      const response = await axios.get('http://ec2-13-202-53-68.ap-south-1.compute.amazonaws.com:3000/api/locations/all/');
+      const response = await axios.get('https://bookapi.sainikschoolcadet.com/api/locations/all/');
       setLocations(response.data);
     } catch (error) {
       console.error('Error fetching location data:', error);
@@ -359,7 +359,7 @@ const getLoginDataUrl = (filter) => {
 
       // Fetch book details for the login entries
       const bookDetailsPromises = loginEntries.map(([bookId]) => 
-        axios.get(`http://ec2-13-202-53-68.ap-south-1.compute.amazonaws.com:3000/api/books/getbook/${bookId}`)
+        axios.get(`https://bookapi.sainikschoolcadet.com/api/books/getbook/${bookId}`)
           .then(response => ({ bookId, ...response.data }))
           .catch(error => {
             console.error(`Error fetching details for bookId: ${bookId}`, error);

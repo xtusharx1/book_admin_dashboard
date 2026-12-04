@@ -8,7 +8,7 @@ const ScholarshipQuestions = () => {
   const fetchQuestions = async (classNumber) => {
     try {
       const response = await fetch(
-        `http://ec2-13-202-53-68.ap-south-1.compute.amazonaws.com:3000/api/scholarship-questions/scholarship-questions/class/${classNumber}`
+        `https://bookapi.sainikschoolcadet.com/api/scholarship-questions/scholarship-questions/class/${classNumber}`
       );
       const data = await response.json();
       setQuestions(data);
@@ -33,7 +33,7 @@ const ScholarshipQuestions = () => {
     try {
       // Delete request to API
       const response = await fetch(
-        `http://ec2-13-202-53-68.ap-south-1.compute.amazonaws.com:3000/api/scholarship-questions/scholarship-questions/${q_id}`,
+        `https://bookapi.sainikschoolcadet.com/api/scholarship-questions/scholarship-questions/${q_id}`,
         {
           method: 'DELETE',
         }

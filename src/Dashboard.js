@@ -54,7 +54,7 @@ function Dashboard() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
-  const baseUrl = 'http://ec2-13-202-53-68.ap-south-1.compute.amazonaws.com:3000';
+  const baseUrl = 'https://bookapi.sainikschoolcadet.com';
 
   // Chart theme configuration
   const chartTheme = {

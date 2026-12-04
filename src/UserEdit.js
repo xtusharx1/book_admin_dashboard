@@ -24,7 +24,7 @@ function UserEdit() {
 
     const getUserData = async () => {
         try {
-            const response = await axios.get(`http://ec2-13-202-53-68.ap-south-1.compute.amazonaws.com:3000/api/users/getbyid/${params.id}`);
+            const response = await axios.get(`https://bookapi.sainikschoolcadet.com/api/users/getbyid/${params.id}`);
             if (response.data) {
                 setUserData(response.data); // Assuming response.data directly contains user details
             } else {
@@ -44,7 +44,7 @@ function UserEdit() {
         e.preventDefault();
         try {
             setLoading(true);
-            await axios.put('http://ec2-13-202-53-68.ap-south-1.compute.amazonaws.com:3000/api/users/updateuser', userData);
+            await axios.put('https://bookapi.sainikschoolcadet.com/api/users/updateuser', userData);
             setLoading(false);
             // Redirect to user list or success page after update
             window.location.href = '/portal/user-list';

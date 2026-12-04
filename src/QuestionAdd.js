@@ -44,7 +44,7 @@ const QuestionEditor = () => {
     formData.append('image', image);
 
     try {
-      const response = await axios.post('http://ec2-13-202-53-68.ap-south-1.compute.amazonaws.com:3000/api/questions/upload-image', formData, {
+      const response = await axios.post('https://bookapi.sainikschoolcadet.com/api/questions/upload-image', formData, {
         headers: { 'Content-Type': 'multipart/form-data' },
       });
       console.log('Uploaded Image URL:', response.data.imageUrl); // Log image URL
@@ -134,7 +134,7 @@ const QuestionEditor = () => {
 
     try {
       // POST request to your API to save the question
-      await axios.post('http://ec2-13-202-53-68.ap-south-1.compute.amazonaws.com:3000/api/questions/add', {
+      await axios.post('https://bookapi.sainikschoolcadet.com/api/questions/add', {
         chapter_id: chapterId,
         questions: [newQuestion], // Wrap the question object in an array
       });

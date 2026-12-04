@@ -37,7 +37,7 @@ export default function Apphome() {
   const fetchWhatsappLinks = async () => {
     setLoadingLinks(true);
     try {
-      const response = await axios.get('http://ec2-13-202-53-68.ap-south-1.compute.amazonaws.com:3000/api/whatsapp-links');
+      const response = await axios.get('https://bookapi.sainikschoolcadet.com/api/whatsapp-links');
       const links = { 6: null, 9: null };
       response.data.forEach(item => {
         if (item.class_name === '6') links[6] = item.link;
@@ -58,7 +58,7 @@ export default function Apphome() {
         link: whatsappForm.link
       });
       
-      const response = await axios.post('http://ec2-13-202-53-68.ap-south-1.compute.amazonaws.com:3000/api/whatsapp-links', {
+      const response = await axios.post('https://bookapi.sainikschoolcadet.com/api/whatsapp-links', {
         class_name: whatsappForm.class,
         link: whatsappForm.link
       });
@@ -75,7 +75,7 @@ export default function Apphome() {
     try {
       console.log('Updating WhatsApp link for class:', currentWhatsappClass, 'with link:', whatsappForm.link);
       
-      const response = await axios.put(`http://ec2-13-202-53-68.ap-south-1.compute.amazonaws.com:3000/api/whatsapp-links/${currentWhatsappClass}`, {
+      const response = await axios.put(`https://bookapi.sainikschoolcadet.com/api/whatsapp-links/${currentWhatsappClass}`, {
         link: whatsappForm.link
       });
       
@@ -92,7 +92,7 @@ export default function Apphome() {
     try {
       console.log('Deleting WhatsApp link for class:', classNum);
       
-      const response = await axios.delete(`http://ec2-13-202-53-68.ap-south-1.compute.amazonaws.com:3000/api/whatsapp-links/${classNum}`);
+      const response = await axios.delete(`https://bookapi.sainikschoolcadet.com/api/whatsapp-links/${classNum}`);
       
       console.log('WhatsApp link deleted successfully:', response.data);
       fetchWhatsappLinks();
@@ -148,7 +148,7 @@ export default function Apphome() {
   // Existing functions remain the same...
   const fetchEvents = async () => {
     try {
-      const response = await axios.get('http://ec2-13-202-53-68.ap-south-1.compute.amazonaws.com:3000/api/timelines/timeline');
+      const response = await axios.get('https://bookapi.sainikschoolcadet.com/api/timelines/timeline');
       setEvents(response.data);
     } catch (error) {
       //console.error('Error fetching events:', error);
@@ -157,7 +157,7 @@ export default function Apphome() {
 
   const fetchHeadlines = async () => {
     try {
-      const response = await axios.get('http://ec2-13-202-53-68.ap-south-1.compute.amazonaws.com:3000/api/headlines/headlines');
+      const response = await axios.get('https://bookapi.sainikschoolcadet.com/api/headlines/headlines');
       setHeadlines(response.data);
     } catch (error) {
       //console.error('Error fetching headlines:', error);
@@ -166,7 +166,7 @@ export default function Apphome() {
 
   const fetchImages = async () => {
     try {
-      const response = await axios.get('http://ec2-13-202-53-68.ap-south-1.compute.amazonaws.com:3000/api/images/imagesget');
+      const response = await axios.get('https://bookapi.sainikschoolcadet.com/api/images/imagesget');
       setImages(response.data);
     } catch (error) {
       //console.error('Error fetching images:', error);
@@ -231,7 +231,7 @@ export default function Apphome() {
 
   const createEvent = async () => {
     try {
-      await axios.post('http://ec2-13-202-53-68.ap-south-1.compute.amazonaws.com:3000/api/timelines/timeline', form);
+      await axios.post('https://bookapi.sainikschoolcadet.com/api/timelines/timeline', form);
     } catch (error) {
       //console.error('Error creating event:', error);
     }
@@ -239,7 +239,7 @@ export default function Apphome() {
 
   const updateEvent = async () => {
     try {
-      await axios.put(`http://ec2-13-202-53-68.ap-south-1.compute.amazonaws.com:3000/api/timelines/timeline/${currentEventName}`, form);
+      await axios.put(`https://bookapi.sainikschoolcadet.com/api/timelines/timeline/${currentEventName}`, form);
     } catch (error) {
       //console.error('Error updating event:', error);
     }
@@ -247,7 +247,7 @@ export default function Apphome() {
 
   const deleteEvent = async (event_id) => {
     try {
-        await axios.delete(`http://ec2-13-202-53-68.ap-south-1.compute.amazonaws.com:3000/api/timelines/timeline/${event_id}`);
+        await axios.delete(`https://bookapi.sainikschoolcadet.com/api/timelines/timeline/${event_id}`);
         fetchEvents();
     } catch (error) {
         console.error('Error deleting event:', error.response?.data || error.message);
@@ -265,7 +265,7 @@ export default function Apphome() {
 
   const createHeadline = async () => {
     try {
-      await axios.post('http://ec2-13-202-53-68.ap-south-1.compute.amazonaws.com:3000/api/headlines/headlines', headlineForm);
+      await axios.post('https://bookapi.sainikschoolcadet.com/api/headlines/headlines', headlineForm);
     } catch (error) {
       //console.error('Error creating headline:', error);
     }
@@ -273,7 +273,7 @@ export default function Apphome() {
 
   const updateHeadline = async () => {
     try {
-      await axios.put(`http://ec2-13-202-53-68.ap-south-1.compute.amazonaws.com:3000/api/headlines/headlines/${currentHeadlineTitle}`, headlineForm);
+      await axios.put(`https://bookapi.sainikschoolcadet.com/api/headlines/headlines/${currentHeadlineTitle}`, headlineForm);
     } catch (error) {
       //console.error('Error updating headline:', error);
     }
@@ -281,7 +281,7 @@ export default function Apphome() {
 
   const deleteHeadline = async (title) => {
     try {
-      await axios.delete(`http://ec2-13-202-53-68.ap-south-1.compute.amazonaws.com:3000/api/headlines/headlines/${title}`);
+      await axios.delete(`https://bookapi.sainikschoolcadet.com/api/headlines/headlines/${title}`);
       fetchHeadlines();
     } catch (error) {
       //console.error('Error deleting headline:', error);
@@ -299,7 +299,7 @@ export default function Apphome() {
 
   const createImage = async (formData) => {
     try {
-      await axios.post('http://ec2-13-202-53-68.ap-south-1.compute.amazonaws.com:3000/api/images/imagesadd', formData, {
+      await axios.post('https://bookapi.sainikschoolcadet.com/api/images/imagesadd', formData, {
         headers: { 'Content-Type': 'multipart/form-data' }
       });
     } catch (error) {
@@ -309,7 +309,7 @@ export default function Apphome() {
 
   const updateImage = async (formData) => {
     try {
-      await axios.put(`http://ec2-13-202-53-68.ap-south-1.compute.amazonaws.com:3000/api/images/imagesupdate/${currentImageId}`, formData, {
+      await axios.put(`https://bookapi.sainikschoolcadet.com/api/images/imagesupdate/${currentImageId}`, formData, {
         headers: { 'Content-Type': 'multipart/form-data' }
       });
     } catch (error) {
@@ -319,7 +319,7 @@ export default function Apphome() {
 
   const deleteImage = async (id) => {
     try {
-      await axios.delete(`http://ec2-13-202-53-68.ap-south-1.compute.amazonaws.com:3000/api/images/imagesdelete/${id}`);
+      await axios.delete(`https://bookapi.sainikschoolcadet.com/api/images/imagesdelete/${id}`);
       fetchImages();
     } catch (error) {
       ////console.error('Error deleting image:', error);
